@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML EVENTS  </title>
+</head>
+<body style="background-color:#414141;color:aliceblue;">
+ <h2>Amazing images</h2>
+ <div>
+    <ul id="images">
+        <li>
+            <img width="200px" id="photoshop" src="https://blog.adobe.com/en/publish/2020/10/20/media_1cb8c8933a386211e8c95f6f8b7caaad972cd1a36.jpg?width=750&format=jpg&optimize=medium"
+             alt="photoshop">
+        </li>
+        <li>
+            <img width="200px" id="japan" src="https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?cs=srgb&dl=pexels-belle-co-99483-402028.jpg&fm=jpg"
+             alt="japan">
+        </li>
+        <li>
+            <img width="200px" id="river" src="https://static.toiimg.com/thumb/116331344/River-destinations-in-India.jpg?width=636&height=358&resize=4"
+             alt="river">
+        </li>
+        <li>
+            <img width="150px" id="owl" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Bubo_bubo_sibiricus_-_01.JPG/500px-Bubo_bubo_sibiricus_-_01.JPG"
+             alt="owl" >
+        </li>
+    </ul>
+ </div>
+</body> 
+<script>
+    // document.getElementById('owl').onclick=function(){alert("owl was clicked")}
+
+    // document.getElementById('images').addEventListener('click',function(e){console.log("Clicked inside the ul")},false)
+    // document.getElementById('owl').addEventListener('click',function(e){console.log("owl Clicked inside the ul");e.stopPropagation()},false)
+    //type,timestamp,defaultPrevented,target ,toElemnt,sourceelemnent,currenttarge,clientX,clientY,screenX,screenY,altKey,ctrlKey,keycode
+
+    document.querySelector('#images').addEventListener('click',function(e){
+        console.log(e.target.parentNode.tagName)
+        if(e.target.tagName==='IMG')
+    {
+        console.log(e.target.id)
+    }
+        let removeIt=e.target.parentNode
+         removeIt.remove()
+        
+    })
+</script>
+</html>
